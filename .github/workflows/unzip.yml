@@ -1,0 +1,21 @@
+name: Unzip
+on:
+  push:
+    paths: ['upload.zip']
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ -f upload.zip ]; then
+            unzip -o upload.zip
+            rm upload.zip
+            git config user.name "bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add -A
+            git commit -m "unzip upload" || true
+            git push
+          fi
